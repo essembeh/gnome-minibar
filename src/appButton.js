@@ -190,10 +190,13 @@ class AppButton extends St.Widget {
         this._previewMenu?.close();
         const button = gesture.get_button();
         const isPrimaryOrTouch = button === Clutter.BUTTON_PRIMARY || button === 0;
-        if (isPrimaryOrTouch) {
+        // ClickGesture recognizes on release: Ctrl is still held at this point.
+        const [, , mods] = global.get_pointer();
+        const isCtrl = (mods & Clutter.ModifierType.CONTROL_MASK) !== 0;
+        if (isPrimaryOrTouch && !isCtrl) {
             this._animateClick();
             this._activate();
-        } else if (button === Clutter.BUTTON_MIDDLE) {
+        } else if (button === Clutter.BUTTON_MIDDLE || isPrimaryOrTouch) {
             this._animateClick();
             this.app.open_new_window(-1);
         } else if (button === Clutter.BUTTON_SECONDARY) {
