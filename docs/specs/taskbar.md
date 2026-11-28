@@ -170,7 +170,7 @@ src/                       # everything the shell loads (install symlink / zip t
   windowPreview.js         # hover popup: one clickable Clutter.Clone per window
   battery.js               # UPower charge-limit toggle in the system quick settings
   prefs.js                 # Adw preferences window
-  schemas/                 # gschema XML + compiled
+  schemas/                 # gschema XML + compiled (compiled kept in git, not in the zip)
   stylesheet.css
 tests/nested.sh            # dev helper: nested devkit session
 tests/notify-test.sh       # dev helper: notification badge test (run inside nested)
@@ -231,8 +231,14 @@ docs/specs/taskbar.md      # this spec
   (`dbus-run-session -- gnome-shell --devkit --wayland` with an isolated dconf profile;
   `--nested` was removed in GNOME 49) to test without re-login; otherwise logout/login.
 - Debug: `journalctl --user -f` (filter gnome-shell), Looking Glass (`lg`).
-- CI (GitHub Actions): syntax check + build of the `shell-extension.zip` on every
-  push/PR; a `v*` tag attaches the zip to a GitHub release.
+- CI (GitHub Actions): syntax check, schema validation (`glib-compile-schemas
+  --strict --dry-run`) and build of the `shell-extension.zip` on every push/PR; a `v*`
+  tag attaches the zip to a GitHub release.
+- The zip ships the gschema XML only, **never `gschemas.compiled`**: it is compiled
+  at install time (`gnome-extensions install`, extensions.gnome.org, the NixOS
+  derivation), and extensions.gnome.org review rejects a precompiled schema for
+  GNOME 44+. The compiled file stays in git because a symlinked `src/` (nested
+  session) has no install step and reads it directly.
 - Nix packaging: **later**, out of scope for v1.
 
 ## 5. Maintenance risk map

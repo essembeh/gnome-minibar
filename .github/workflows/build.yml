@@ -27,12 +27,15 @@ jobs:
             echo "$f OK"
           done
 
+      - name: Validate schemas
+        run: glib-compile-schemas --strict --dry-run src/schemas/
+
+      # XML only: schemas are compiled at install time (EGO rejects gschemas.compiled).
       - name: Build extension zip
         run: |
-          glib-compile-schemas src/schemas/
           cd src
-          zip -r "../$UUID.shell-extension.zip" \
-            *.js metadata.json stylesheet.css schemas/
+          zip "../$UUID.shell-extension.zip" \
+            *.js metadata.json stylesheet.css schemas/*.gschema.xml
 
       - uses: actions/upload-artifact@v4
         with:
