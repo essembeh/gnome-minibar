@@ -6,5 +6,5 @@
     "version": 3,
     "version-name": "3",
     "settings-schema": "org.gnome.shell.extensions.minibar",
-    "url": "https://github.com/essembeh/minibar"
+    "url": "https://github.com/essembeh/gnome-minibar"
 }

@@ -36,7 +36,7 @@ Minibar is not on extensions.gnome.org (yet) — install it from a release zip o
 
 ```bash
 curl -L -o /tmp/minibar.zip \
-  "https://github.com/essembeh/minibar/releases/latest/download/minibar@essembeh.org.shell-extension.zip" \
+  "https://github.com/essembeh/gnome-minibar/releases/latest/download/minibar@essembeh.org.shell-extension.zip" \
   && gnome-extensions install --force /tmp/minibar.zip
 # log out / log in, then:
 gnome-extensions enable minibar@essembeh.org
@@ -45,7 +45,7 @@ gnome-extensions enable minibar@essembeh.org
 ### From a release zip
 
 Grab `minibar@essembeh.org.shell-extension.zip` from the
-[releases page](https://github.com/essembeh/minibar/releases)
+[releases page](https://github.com/essembeh/gnome-minibar/releases)
 (built by CI), then:
 
 ```bash
@@ -57,14 +57,14 @@ gnome-extensions enable minibar@essembeh.org
 ### From source
 
 ```bash
-git clone https://github.com/essembeh/minibar
-ln -s "$PWD/minibar/src" ~/.local/share/gnome-shell/extensions/minibar@essembeh.org
+git clone https://github.com/essembeh/gnome-minibar
+ln -s "$PWD/gnome-minibar/src" ~/.local/share/gnome-shell/extensions/minibar@essembeh.org
 
 # log out / log in, then:
 gnome-extensions enable minibar@essembeh.org
 
 # or, to iterate without touching your session:
-./minibar/tests/nested.sh
+./gnome-minibar/tests/nested.sh
 ```
 
 ## Compatibility
