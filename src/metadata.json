@@ -2,7 +2,7 @@
     "uuid": "minibar@essembeh.org",
     "name": "Minibar",
     "description": "A simple, opinionated taskbar: favorite and running apps as icons in the top bar",
-    "shell-version": ["49", "50"],
+    "shell-version": ["49", "50", "51"],
     "version": 3,
     "version-name": "3",
     "settings-schema": "org.gnome.shell.extensions.minibar",

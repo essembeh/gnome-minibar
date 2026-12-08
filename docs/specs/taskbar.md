@@ -14,9 +14,9 @@ BEFORE implementing.
   previews, multi-monitor, clock/weather…) with a **minimal, tailor-made** extension.
 - Secondary goal: **learning** — write the extension end to end, custom architecture
   (no reparenting of the native Dash).
-- Target: **GNOME Shell 49-50** — developed/tested on 50 (NixOS 26.05 stable), 49
-  best-effort (floor set by `Clutter.ClickGesture`, a 49+ API). No compat shims for
-  older versions.
+- Target: **GNOME Shell 49-51** — developed/tested on 50 (NixOS 26.05 stable) and
+  51, 49 best-effort (floor set by `Clutter.ClickGesture`, a 49+ API). No compat shims
+  for older versions.
 - Studied references:
   - [App Icons Taskbar / aztaskbar](https://gitlab.com/AndrewZaech/aztaskbar) — local
     source: `/run/current-system/sw/share/gnome-shell/extensions/aztaskbar@aztaskbar.gitlab.com/`
@@ -162,7 +162,7 @@ public API for something the shell only exposes deep in Settings › Power.
 
 ```
 src/                       # everything the shell loads (install symlink / zip target)
-  metadata.json            # uuid, shell-version: ["49", "50"], settings-schema
+  metadata.json            # uuid, shell-version: ["49", "50", "51"], settings-schema
   extension.js             # Extension: enable()/disable(), panel insertion
   taskbar.js               # St.BoxLayout container: favorites+running merge, reconciliation
   appButton.js             # per-app button: St.Icon + indicators + badge + gestures
@@ -181,7 +181,7 @@ docs/specs/taskbar.md      # this spec
 - Name: **Minibar** — UUID: **`minibar@essembeh.org`**.
 - Target order of magnitude: **500–800 lines** total.
 
-### 3.3 GNOME Shell (49-50) APIs to use
+### 3.3 GNOME Shell (49-51) APIs to use
 
 | Need           | API                                                                                                                                                                                              |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

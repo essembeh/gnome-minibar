@@ -1,7 +1,7 @@
 # CLAUDE.md — Minibar
 
 Minibar (`minibar@essembeh.org`) is a **simple, opinionated taskbar** GNOME Shell
-extension. GNOME **49-50** (developed/tested on 50, NixOS stable), pure GJS/ESM, no
+extension. GNOME **49-51** (developed/tested on 50, NixOS stable), pure GJS/ESM, no
 build step. Shipped code lives in `src/`, dev helpers in `tests/`.
 
 **`docs/specs/taskbar.md` is the source of truth.** Any behavior change must be
@@ -94,7 +94,7 @@ When Seb asks for a new feature, do NOT just implement it:
 - A symlink to the extension must point at `src/`, not at the repo root — otherwise
   the shell finds no `metadata.json`/`schemas/` and the extension stays in `ERROR`.
 
-## GNOME 49/50 API gotchas (learned the hard way)
+## GNOME 49-51 API gotchas (learned the hard way)
 
 - `Clutter.ClickAction` is dead (49+): use `Clutter.ClickGesture` + `recognize`
   signal, button read via `gesture.get_button()` (0 = touch).

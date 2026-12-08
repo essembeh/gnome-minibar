@@ -69,8 +69,8 @@ gnome-extensions enable minibar@essembeh.org
 
 ## Compatibility
 
-GNOME Shell **49 and 50** — developed and tested on 50 (whatever current NixOS
-stable ships); 49 is supported on a best-effort basis (same APIs, untested).
+GNOME Shell **49 to 51** — developed and tested on 50 (whatever current NixOS
+stable ships) and 51; 49 is supported on a best-effort basis (same APIs, untested).
 
 No compatibility layers for older versions: the required `Clutter.ClickGesture`
 API only exists since 49, and the extension moves forward with GNOME rather than
